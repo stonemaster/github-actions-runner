@@ -43,6 +43,23 @@ See the [official documentation](https://docs.github.com/en/rest/authentication/
 > ![NOTE]
 > `RUNNER_TOKEN` has precedence over `GITHUB_REGISTRATION_TOKEN` if both are set.
 
+### `RUNNER_LABELS` (optional)
+
+A comma-separated list of additional labels applied to the runner at
+registration time, e.g. `linux,x64,gpu`. These labels can be used to target
+this runner in workflow jobs via [`runs-on`](https://docs.github.com/en/actions/reference/workflowsyntax-for-github-actions#jobsjob_idruns-on).
+Note that existing configuration is reused on restart (`.runner` file), so
+label changes only take effect after removing the runner's state.
+
+### `RUNNER_NO_DEFAULT_LABELS` (optional)
+
+Set to `true` to pass `--no-default-labels` to `config.sh`. By default GitHub
+automatically assigns the default labels (`self-hosted`, OS and architecture),
+meaning jobs with `runs-on: self-hosted` can pick this runner up. With this
+option set, the runner is only reachable through the labels given via
+`RUNNER_LABELS`; setting it without any labels makes the runner unusable,
+since no workflow can match it.
+
 ### `PRE_JOB_SCRIPT` and `POST_JOB_SCRIPT` (both optional)
 
 These environment variables contain Base64 encoded scripts. If set they will be

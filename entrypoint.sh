@@ -12,6 +12,10 @@ pre_job_script=${PRE_JOB_SCRIPT}
 unset PRE_JOB_SCRIPT
 post_job_script=${POST_JOB_SCRIPT}
 unset POST_JOB_SCRIPT
+runner_labels=${RUNNER_LABELS:-}
+unset RUNNER_LABELS
+runner_no_default_labels=${RUNNER_NO_DEFAULT_LABELS:-}
+unset RUNNER_NO_DEFAULT_LABELS
 github_repo_url=${GITHUB_REPO_URL}
 unset GITHUB_REPO_URL
 
@@ -71,7 +75,14 @@ prepare_script "post-script.sh" "ACTIONS_RUNNER_HOOK_JOB_COMPLETED" "${post_job_
 
 # Configuration; also replace existing runner with the same name.
 if [ ! -f .runner ]; then
-  ./config.sh --unattended --url "${github_repo_url}" --token "${registration_token}" --replace
+  config_args=(--unattended --url "${github_repo_url}" --token "${registration_token}" --replace)
+  if [ ! -z "${runner_labels}" ]; then
+    config_args+=(--labels "${runner_labels}")
+  fi
+  if [ "${runner_no_default_labels}" = "true" ]; then
+    config_args+=(--no-default-labels)
+  fi
+  ./config.sh "${config_args[@]}"
 else
   echo "Runner already configured - re-using existing configuration"
 fi

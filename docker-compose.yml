@@ -10,6 +10,8 @@ services:
       - RUNNER_TOKEN=${RUNNER_TOKEN}
       # or:
       # - GITHUB_REGISTRATION_TOKEN=${GITHUB_REGISTRATION_TOKEN}
+      # Comma-separated custom runner labels:
+      - RUNNER_LABELS=${RUNNER_LABELS:-}
       # echo Hello World
       - PRE_JOB_SCRIPT=ZWNobyBIZWxsbyBXb3JsZAo=
       # echo I am done
